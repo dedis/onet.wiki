@@ -14,6 +14,6 @@ So you want it all, go down to the base of the code and make it faster / more se
 * [[GoDoc|https://godoc.org/github.com/dedis/onet]] entry point to the go-documentation
 * [[Coding|https://github.com/dedis/Coding]] technical aspects of programming in Cothority
 * [[DirectoryScheme]] what is stored where
-* [[EntryIssues]] if you want to start with a small issue
 * [[Roadmap]] things we plan on doing
+* [EntryIssues](https://github.com/dedis/onet/issues/28) if you want to start with a small issue
 * [Open issues](https://github.com/dedis/onet/issues) what we know to fail and how to work around it
