@@ -35,7 +35,7 @@ It is simply a list of Conode denoted by their public key and address. A Roster 
 It is a regular tree comprised of TreeNodes each of them denoted by their public key and address. It is constructed out of a Roster.
 
 ## Overlay
-It provides an abstraction to communicate over differents Trees that the Protocols and Services need. It handles multiple tasks: 
+It provides an abstraction to communicate over different Trees that the Protocols and Services need. It handles multiple tasks: 
 * the propagations of the Roster and the Trees between different Conodes.
 * the creation of the Protocols
 * the dispatching of incoming and outgoing messages to the right Protocol.
@@ -44,13 +44,13 @@ It provides an abstraction to communicate over differents Trees that the Protoco
 It is created by the Overlay, one for each Protocol, being the central point of communication for a Protocol. It offers the latter some common tree methods such as `SendParent`,`SendChild`, `IsRoot` etc. More importantly, it transforms and embeds the message given by the Protocol into its own struct and dispatch it to the Overlay for the sending part; vice versa for the reception part.
 
 ## Protocol
-It is an interface where users of the library must implement the logic of the protocol they want to code. It is supposed to be a short term entity that is self sufficient,i.e. it does not need external access to any other ressources of the Cothority framework. A protocol can be launched from: SDA itself, or by a Service. Look at the `protocols` folder in the repo to get an idea.
+It is an interface where users of the library must implement the logic of the protocol they want to code. It is supposed to be a short term entity that is self sufficient,i.e. it does not need external access to any other resources of the Cothority framework. A protocol can be launched from: SDA itself, or by a Service. Look at the `protocols` folder in the repo to get an idea.
 
 ## Service
 It is a long term entity that is created when a Conode is created. It serves different purposes:
 * serving external client requests, 
 * create/attach protocols with the Overlay, and launch them, 
-* communicate informations to other Services on other Conodes.
+* communicate information to other Services on other Conodes.
 
 ## ServiceManager
-It is the main interface between the Conode and the Service. It transforms  and embed the message created by the Service into its onw format and pass it to the Conode for the sending part; vice versa for the reception part.
+It is the main interface between the Conode and the Service. It transforms  and embed the message created by the Service into its own format and pass it to the Conode for the sending part; vice versa for the reception part.
