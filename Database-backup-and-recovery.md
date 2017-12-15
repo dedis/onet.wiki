@@ -1,0 +1,28 @@
+# Introduction
+Users of ONet have the option to make use of its built-in database.
+We use [bbolt](https://github.com/coreos/bbolt), which supports "fully serializable ACID transactions" to ensure data integrity for ONet users.
+Users should be able to do the following
+- Backup data while ONet is running
+- Recovery from a backup in case of data corruption 
+
+# Backup
+Users are recommend to perform frequent backups such that data can be recovered if ONet nodes fail.
+bbolt stores all of its data in the context folder set by `$CONODE_SERVICE_PATH`, if unset, it defaults to
+- `~/Library/conode/Services` on macOS,
+- `$HOME\AppData\Local\Conode` on Windows, or
+- `~/.local/share/conode` on other Unix/Linux.
+
+Hence, to backup, it is recommended to use a standard backup tool, such as rsync, to copy the folder to a different physical location.
+The database keeps a transaction log. 
+So a backup, even during a transaction, the data should be consistent.
+However, it is still recommended to check the data integrity using the bbolt CLI, i.e. `bolt check database_name.db`. 
+
+# Recovery
+A data corruption is easy to detect as ONet nodes would crash when reading from a corrupted database.
+Concretely, the bbolt library would panic, e.g. https://github.com/coreos/bbolt/blob/386b851495d42c4e02908838373a06d0a533e170/freelist.go#L237.
+This behavior is tested by simply writing a few blocks on random data using dd and then start the conode.
+
+In case of data corruption, the database must be restored from a backup by simply copying the backup copy to the context directory.
+
+# More information
+TODO
