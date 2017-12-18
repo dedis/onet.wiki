@@ -20,7 +20,7 @@ However, it is still recommended to check the data integrity using the bbolt CLI
 # Recovery
 A data corruption is easy to detect as ONet nodes would crash when reading from a corrupted database, at startup or during operation.
 Concretely, the bbolt library would panic, e.g. [here](https://github.com/coreos/bbolt/blob/386b851495d42c4e02908838373a06d0a533e170/freelist.go#L237).
-This behavior is reproduced by writing a few blocks on random data using `dd` to the database.
+This behavior is produced by writing a few blocks on random data using `dd` to the database.
 
 In case of data corruption, the database must be restored from a backup by simply copying the backup copy to the context directory, and then starting the conode again. It is the user's responsibility to make sure that the data is up to date, e.g. by reading the latest data from running ONet nodes.
 
