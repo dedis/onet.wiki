@@ -12,9 +12,9 @@ ONet stores all of its data in the context folder, specified by `$CONODE_SERVICE
 - `$HOME\AppData\Local\Conode` on Windows, or
 - `~/.local/share/conode` on other Unix/Linux.
 
-Hence, to backup, it is recommended to use a standard backup tool, such as rsync, to copy the folder to a different physical location.
+Hence, to backup, it is recommended to use a standard backup tool, such as rsync, to copy the folder to a different physical location periodically.
 The database keeps a transaction log. 
-So a backup, even during a transaction, the data should be consistent.
+So performing backups in the middle of a transaction should not be a problem.
 However, it is still recommended to check the data integrity using the bbolt CLI, i.e. `bolt check database_name.db`. 
 
 # Recovery
