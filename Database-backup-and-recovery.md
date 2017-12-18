@@ -24,5 +24,5 @@ This behavior is reproduced by writing a few blocks on random data using `dd` to
 
 In case of data corruption, the database must be restored from a backup by simply copying the backup copy to the context directory, and then starting the conode again. It is the user's responsibility to make sure that the data is up to date, e.g. by reading the latest data from running ONet nodes.
 
-# More information
-Please refer to functions in ONet on how to use the database.
+# Interacting with the database
+The primary and recommended methods to interact with the database is [`Load`](https://godoc.org/github.com/dedis/onet#Context.Load) and [`Save`](https://godoc.org/github.com/dedis/onet#Context.Save). If more control on the database is needed, then we can ask the context to return a database handler and bucket name using the function [`GetAdditionalBucket`](https://godoc.org/github.com/dedis/onet#Context.GetAdditionalBucket). All the [bbolt functions](https://godoc.org/github.com/coreos/bbolt) can be used with the database handler. However, the user should avoid creating new buckets using the bbolt functions and only use `GetAdditionalBucket` to avoid bucket name conflicts.
