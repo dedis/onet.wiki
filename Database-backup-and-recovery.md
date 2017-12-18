@@ -1,7 +1,6 @@
 # Introduction
 Users of ONet have the option to make use of its built-in database.
-We use [bbolt](https://github.com/coreos/bbolt), which supports "fully serializable ACID transactions" to ensure data integrity for ONet users.
-Users should be able to do the following
+We use [bbolt](https://github.com/coreos/bbolt), which supports "fully serializable ACID transactions" to ensure data integrity for ONet users. Users should be able to do the following:
 - Backup data while ONet is running
 - Recovery from a backup in case of data corruption 
 
@@ -15,7 +14,10 @@ ONet stores all of its data in the context folder, specified by `$CONODE_SERVICE
 Hence, to backup, it is recommended to use a standard backup tool, such as rsync, to copy the folder to a different physical location periodically.
 The database keeps a transaction log. 
 So performing backups in the middle of a transaction should not be a problem.
-However, it is still recommended to check the data integrity using the bbolt CLI, i.e. `bolt check database_name.db`. 
+However, it is still recommended to check the data integrity of the backed-up file
+using the bbolt CLI, i.e. `bolt check database_name.db`.
+
+To install the bbolt CLI, see [Bolt Installation](https://github.com/coreos/bbolt#installing).
 
 # Recovery
 A data corruption is easy to detect as ONet nodes would crash when reading from a corrupted database, at startup or during operation.
