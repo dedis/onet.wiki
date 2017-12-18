@@ -7,7 +7,7 @@ Users should be able to do the following
 
 # Backup
 Users are recommend to perform frequent backups such that data can be recovered if ONet nodes fail.
-bbolt stores all of its data in the context folder set by `$CONODE_SERVICE_PATH`, if unset, it defaults to
+ONet stores all of its data in the context folder, specified by `$CONODE_SERVICE_PATH`. If unset, it defaults to
 - `~/Library/conode/Services` on macOS,
 - `$HOME\AppData\Local\Conode` on Windows, or
 - `~/.local/share/conode` on other Unix/Linux.
