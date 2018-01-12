@@ -1,11 +1,11 @@
 This page is about the conode<->conode TCP connections.
 
-The conode<->client connection is served via a vanilla Go web server, with[websocket](https://godoc.org/github.com/gorilla/websocket) framing. If it gets TLS, it can be via normal Go mechanisms, including using [autocert](https://godoc.org/golang.org/x/crypto/acme/autocert) to get certificates from LetsEncrypt.
+The conode<->client connection is served via a vanilla Go web server, with[websocket](https://godoc.org/github.com/gorilla/websocket) framing. If it gets TLS, it can be via normal Go mechanisms, including using [autocert](https://godoc.org/golang.org/x/crypto/acme/autocert) to get certificates from LetsEncrypt (or use a reverse proxy that terminates the TLS connections).
 
 Goals:
 * Always-on, zero config, even if that means that TLS is giving us confidentiality without authentication.
-** Only allow modern secure suites, like ECDHE-ECDSA-AES256-GCM-SHA384
-** automatic management of certificates
+  * Only allow modern secure suites, like ECDHE-ECDSA-AES256-GCM-SHA384
+  * automatic management of certificates
 * Though the default is to use TLS, it should still be possible to do unencrypted TCP if needed (for debugging, or for performance A/B testing, or compliance with anti-encryption regulations, etc)
 
 Nice to have:
