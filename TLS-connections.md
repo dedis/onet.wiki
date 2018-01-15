@@ -19,3 +19,9 @@ Given the above, the proposed plan is:
 1. implement conode-conode TLS for confidentiality only, with self-signed, internally generated TLS certificates
 2. implement conode-client TLS on an opt-in basis. The server admin needs to configure the public name of the server, and optionally a private key and cert. If they do not give a cert and private key, then use Go's autocert. (But wait until the [current LetsEncrypt incident](https://community.letsencrypt.org/t/2018-01-09-issue-with-tls-sni-01-and-shared-hosting-infrastructure/49996) is solved.) When using LetsEncrypt, the server must run on port 443.
 3. as a separate project, with a separate design document, implement access control based on the conode's public keys
+
+### Status
+
+The current TLS branch has the client checking the server's cert correctly. However, the client does not have access to the conode's private key (nor to the certMaker) in order to be able to present certs to the server. So the server cannot ask for client authentication.
+
+Need to change NewTCPRouter to switch on connection type, and either make a TCPHost or a TLSHost. The TLSHost will hold a reference to the certMaker.
