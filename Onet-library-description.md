@@ -6,13 +6,16 @@ This page is to describe the high level view of the cothority framework. In very
 - apps: communicate with the service-api of one or more conodes
 
 ## Protocol
-It is an interface where users of the library must implement the logic of the protocol they want to code. It is supposed to be a short term entity that is self sufficient,i.e. it does not need external access to any other ressources of the Cothority framework. A protocol can be launched from: SDA itself, or by a Service. Look at the `protocols` folder in the repo to get an idea.
+It is an interface where users of the library must implement the logic of the protocol they want to code. It is a short term entity that is self sufficient, i.e. it does not need external access to any other resources of the Cothority framework. A protocol can be launched from another protocol or by a Service. Look at the `protocols` folder in the repo to get an idea.
 
 ## Service
-It is a long term entity that is created when a Conode is created. It serves different purposes:
+It is a long term entity that is launched when a Conode is created. It serves different purposes:
 * serving external client requests, 
 * create/attach protocols with the Overlay, and launch them, 
 * communicate informations to other Services on other Conodes.
+
+## App
+An application in the onet context is a cli-program that interacts with one of more conodes through the use of the api defined by one or more services. It is mostly written in go, but in the cothority-repository you also find libraries for interaction in javascript.
 
 # Terminology
 
