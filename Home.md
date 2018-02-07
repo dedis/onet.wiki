@@ -17,7 +17,7 @@ So you want it all, go down to the base of the code and make it faster / more se
 
 ## Development
 
-You are very welcome to help us in further developing ONet. Here are two pointers
+You are very welcome to help us in further developing ONet. Here are three pointers
 to start:
 
 * [EntryIssues](https://github.com/dedis/onet/issues/28) if you want to start with a small issue
