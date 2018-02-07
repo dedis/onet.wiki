@@ -4,8 +4,8 @@ This library offers a framework for research, simulation and deployment of crypt
 
 Our documentation is split in three parts: 
 
-* **Users**, when all you want is to use one of our services, then you can go to [Cothority](https://github.com/dedis/cothority), as this holds all available apps so far.
-* **PhD**, for those of you who have an idea and want to implement it using Onet, there is a template and documentation at [Cothority_template](https://github.com/dedis/cothority_template) for tutorials and HOWTOs.
+* **Users**, when all you want is to use one of our services, then you can go to [Cothority](https://github.com/dedis/cothority/wiki), as this holds all available apps so far.
+* **PhD**, for those of you who have an idea and want to implement it using Onet, there is a template and documentation at [Cothority_template](https://github.com/dedis/cothority_template/wiki) for tutorials and HOWTOs.
 * **Developer**, hard-core hackers that want to make our code even better, welcome! Find one of the links below:
 
 So you want it all, go down to the base of the code and make it faster / more secure / better understandable. Or perhaps you see a bug and want to fix it yourself. Here is a list of places that can help you:
