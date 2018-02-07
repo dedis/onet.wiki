@@ -13,7 +13,6 @@ So you want it all, go down to the base of the code and make it faster / more se
 * [[Onet-library-description]] High level descriptions of the Cothority framework
 * [[Architecture]] big overview of what ONet does
 * [[DirectoryScheme]] what is stored where
-* [[Roadmap]] things we plan on doing
 * [[GoDoc|https://godoc.org/github.com/dedis/onet]] entry point to the go-documentation
 
 ## Development
